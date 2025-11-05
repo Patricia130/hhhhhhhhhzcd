@@ -1,85 +1,64 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in /Users/bowshulsheikrahaman/Library/Android/sdk/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the proguardFiles
-# directive in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
-
-# Add any project specific keep options here:
-
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
--keep class android.support.v7.widget.** { *; }
-
 -ignorewarnings
+-keepattributes *Annotation*,SourceFile,LineNumberTable
 
-#-keep class * {
-#    public private *;
-#}
+# Manter anotações
+-keepattributes Signature
+-keepattributes Exceptions
+-keepattributes InnerClasses
 
-#-keep public class
+# Dagger
+-keep class dagger.internal.codegen.** { *; }
+-keep class javax.inject.** { *; }
+-keep class * extends javax.inject.Provider { *; }
+-keep class com.tochegando.cliente.appcommon.dependencies.** { *; }
+-keep @javax.inject.Singleton class * { *; }
+-keep @javax.inject.Inject class * { *; }
+-keepclassmembers class * { @javax.inject.Inject *; }
 
-# Butterknife
--dontwarn butterknife.internal.**
+# ButterKnife
 -keep class butterknife.** { *; }
--keep class **$$ViewInjector { *; }
--keep class android.support.graphics.** { *; }
--keep class android.support.animation.** { *; }
--keep class android.animation.** { *; }
--keep class android.graphics.** { *; }
--keep class android.view.animation.** { *; }
-
+-dontwarn butterknife.internal.**
+-keep class **$$ViewBinder { *; }
 -keepclasseswithmembernames class * {
-    @butterknife.BindView <fields>;
+    @butterknife.* <fields>;
+}
+-keepclasseswithmembernames class * {
+    @butterknife.* <methods>;
 }
 
--keepclasseswithmembernames class * {
-    @butterknife.OnClick <methods>;
-    @butterknife.OnEditorAction <methods>;
-    @butterknife.OnItemClick <methods>;
-    @butterknife.OnItemLongClick <methods>;
-    @butterknife.OnLongClick <methods>;
-}
-
-#For Stripe payment (card payment)
--keep class com.stripe.android.** { *; }
-
-
-#For retrofit
+# Retrofit, OkHttp, Gson
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
+-keep class com.google.gson.** { *; }
 -keepclasseswithmembers class * {
     @retrofit2.http.* <methods>;
 }
 
--keepclassmembernames,allowobfuscation interface * {
-    @retrofit2.http.* <methods>;
-}
+# Manter classes do Android, Activities, Services, etc.
+-keep public class * extends android.app.Activity
+-keep public class * extends android.app.Application
+-keep public class * extends android.app.Service
+-keep public class * extends android.content.BroadcastReceiver
+-keep public class * extends android.content.ContentProvider
+-keep public class * extends android.view.View
+-keep public class com.tochegando.cliente.** { *; }
+-keep interface com.tochegando.cliente.** { *; }
 
--keepattributes *Annotation*,SourceFile,LineNumberTable
+# Manter Models (data classes)
+-keep class com.tochegando.cliente.appcommon.datamodels.** { *; }
+-keep class com.tochegando.cliente.taxiapp.datamodels.** { *; }
 
-# Support Design
--dontwarn android.support.design.**
--keep class android.support.design.** { *; }
--keep interface android.support.design.** { *; }
--keep public class android.support.design.R$* { *; }
--keep class android.support.v7.widget.AppCompatImageView { *; }
--dontwarn com.github.mikephil.**
--keep public class com.newtaxiprime.user.appcommon.helper.** {
-     public protected *;
-}
+# Firebase
+-keepnames class com.google.android.gms.measurement.AppMeasurement.ConditionalUserProperty { *; }
 
--keep class com.newtaxiprime.user.taxiapp.views.firebaseChat.FirebaseChatModelClass{ *; }
+# Stripe
+-keep class com.stripe.android.** { *; }
 
--keep class com.newtaxiprime.user.taxiapp.views.main.MainActivity{ *; }
--keep class com.newtaxiprime.user.appcommon.datamodels.**{ *; }
--keep class com.newtaxiprime.user.taxiapp.datamodels.**{ *; }
--keep class com.newtaxiprime.user.appcommon.map.**{ *; }
+# Sinch
+-keep class com.sinch.android.rtc.** { *; }
 
--keep class com.newtaxiprime.user.taxiapp.views.voip.NewTaxiSinchService{ *; }
-#}
-
-
+# Outras bibliotecas
+-dontwarn com.google.android.libraries.places.**
+-keep class com.google.android.libraries.places.** { *; }
+-keep class com.hbb20.** { *; }
+-keep class com.google.maps.android.** { *; }
