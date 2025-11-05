@@ -1,7 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
-apply plugin: 'kotlin-android-extensions'
 apply plugin: 'com.google.firebase.crashlytics'
 
 repositories {
@@ -18,7 +17,9 @@ android {
         exclude 'AndroidManifest.xml'
     }
 
-    dataBinding { enabled = true }
+    buildFeatures {
+        viewBinding true
+    }
 
     defaultConfig {
         applicationId "com.tochegando.cliente"

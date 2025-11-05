@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?> 
  
-<!DOCTYPE resources [<!ENTITY appname "NewTaxi Prime">]>
+<!DOCTYPE resources [<!ENTITY appname "ToChegando Cliente">]>
  
 <resources xmlns:tools="http://schemas.android.com/tools">
  
@@ -489,4 +489,3 @@
     <string name="paystack">Paystack Payment</string>
     <string name="mollie">Mollie</string>
 </resources> 
-
